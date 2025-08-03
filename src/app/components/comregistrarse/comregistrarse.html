@@ -1,0 +1,43 @@
+<div class="wrapper">
+	<div class="body">
+		<img class="logo" src="assets/img/nuevo.png" alt="Imagen Login">
+		<form [formGroup]="registrarForm" (ngSubmit)="registrar()">
+			<div class="form-floating mb-3">
+				<input type="text" class="form-control" placeholder="" formControlName="correo">
+				<label>Correo</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input type="text" class="form-control" placeholder="" formControlName="documento">
+				<label>Documento</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input type="text" class="form-control" placeholder="" formControlName="complemento">
+				<label>Complemento</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input type="text" class="form-control" placeholder="" formControlName="nombres">
+				<label>Nombres</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input type="text" class="form-control" placeholder="" formControlName="paterno">
+				<label>Paterno</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input type="text" class="form-control" placeholder="" formControlName="materno">
+				<label>Materno</label>
+			</div>
+			<div class="d-grid gap-2 mb-3">
+				<button type="submit" class="btn btn-primary btn-lg" [disabled]="registrarForm.invalid || loading">
+          <ng-container *ngIf="!loading; else cargando">Registrar</ng-container>
+          <ng-template #cargando>
+            <p-progressSpinner [style]="{ width: '25px', height: '25px' }" strokeWidth="6" animationDuration=".8s" />
+          </ng-template>
+        </button>
+			</div>
+		</form>
+		<a routerLink="/login">
+			<p-button label="Volver" variant="text" severity="info" icon="pi pi-delete-left"/>
+		</a>
+    <p-toast/>
+	</div>
+</div>

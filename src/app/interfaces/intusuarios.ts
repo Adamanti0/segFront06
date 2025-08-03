@@ -1,0 +1,17 @@
+export interface Intusuarios{
+	id_usuario?:      number,
+	id_rol?:          number,
+	correo?:          string,
+	documento?:       number,
+	complemento?:     string,
+	nombres?:         string,
+	paterno?:         string,
+	materno?:         string,
+	fecha_vigente?:   Date,
+	api_transaccion?: string,
+	api_estado?:      string,
+	usu_cre?:         string,
+	fec_cre?:         Date,
+	usu_mod?:         string,
+	fec_mod?:         Date,
+}

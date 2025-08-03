@@ -1,0 +1,81 @@
+<div class="wrapper">
+	<div class="body">
+		<img class="logo" src="assets/img/login.png" alt="Imagen Login">
+		<form [formGroup]="loginForm" (ngSubmit)="login()">
+			<div class="form-floating mb-3">
+				<input class="form-control" placeholder="" formControlName="correo" type="text" (blur)="verificarCorreo()">
+				<label>Correo</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input class="form-control" placeholder="" formControlName="password" type="password">
+				<label>Password</label>
+			</div>
+			<div class="d-grid gap-2 mb-3">
+				<button type="submit" class="btn btn-primary btn-lg" [disabled]="loginForm.invalid" (click)="login()">Ingresar</button>
+			</div>
+		</form>
+		<a routerLink="/registrarse">
+			<p-button label="Registrate" variant="text" severity="info" icon="pi pi-user"/>
+		</a>
+    <p-toast/>
+	</div>
+</div>
+<div class="card flex justify-center">
+  <p-dialog header="Complete sus datos para ACTIVAR su cuenta" [modal]="true" [(visible)]="visibleActivar" [style]="{ width: '25rem' }">
+    <form [formGroup]="activarForm" (ngSubmit)="activar()">
+      <div class="mt-3 mb-3">
+        <input pInputText formControlName="confirm_correo" readonly class="w-100" />
+      </div>
+			<div class="form-floating mb-3">
+				<input class="form-control" placeholder="" formControlName="password" type="password">
+				<label>Password</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input class="form-control" placeholder="" formControlName="confirm_password" type="password">
+				<label>Repetir Password</label>
+			</div>
+			<div class="d-grid gap-2 mb-3">
+				<button type="submit" class="btn btn-primary btn-lg" [disabled]="activarForm.invalid" routerLink="/login">Activar</button>
+			</div>
+		</form>
+  </p-dialog>
+</div>
+<div class="card flex justify-center">
+  <p-dialog header="REACTIVAR cuenta" [modal]="true" [(visible)]="visibleReactivar" [style]="{ width: '25rem' }">
+    <form [formGroup]="reactivarForm" (ngSubmit)="reactivar()">
+      <div class="mt-3 mb-3">
+        <input pInputText formControlName="confirm_correo" readonly class="w-100" />
+      </div>
+			<div class="form-floating mb-3">
+				<input class="form-control" placeholder="" formControlName="documento" type="tex">
+				<label>Documento</label>
+			</div>
+			<div class="form-floating mb-3">
+				<input class="form-control" placeholder="" formControlName="complemento" type="tex">
+				<label>Complemento</label>
+			</div>
+			<div class="d-grid gap-2 mb-3">
+				<button type="submit" class="btn btn-primary btn-lg" [disabled]="reactivarForm.invalid" routerLink="/login">Reactivar</button>
+			</div>
+		</form>
+  </p-dialog>
+</div>
+<div class="card flex justify-center">
+  <p-dialog header="DESBLOQUEAR cuenta" [modal]="true" [(visible)]="visibleDesbloquear" [style]="{ width: '25rem' }">
+    <form [formGroup]="desbloquearForm" (ngSubmit)="desbloquear()">
+      <div class="mt-3 mb-3">
+        <input pInputText formControlName="correo" readonly class="w-100" />
+      </div>
+      <div class="mb-3">
+        <p>{{ preguntaDesbloqueo }}</p>
+      </div>
+      <div class="form-floating mb-3">
+        <input class="form-control" placeholder="" formControlName="respuesta" type="text" maxlength="3">
+        <label>Ingrese los dígitos solicitados</label>
+      </div>
+      <div class="d-grid gap-2 mb-3">
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="desbloquearForm.invalid">Desbloquear</button>
+      </div>
+    </form>
+  </p-dialog>
+</div>

@@ -1,0 +1,14 @@
+.menu-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+}
+.menu-content {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+.menu-footer {
+  padding-top: 1rem;
+}
